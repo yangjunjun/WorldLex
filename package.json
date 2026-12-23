@@ -1,0 +1,29 @@
+{
+  "name": "worldlex",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@11.25.0",
+  "engines": {
+    "node": ">=24.14 <25"
+  },
+  "scripts": {
+    "dev": "pnpm --filter @worldlex/web dev",
+    "build": "pnpm --filter @worldlex/web build",
+    "typecheck": "vue-tsc --noEmit -p tsconfig.json",
+    "lint": "oxlint apps packages tools tests playwright.config.ts",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "test": "node --test packages/core/src/*.test.ts tools/author/*.test.ts",
+    "test:e2e": "playwright test",
+    "ai:draft": "node tools/author/cli.ts",
+    "check": "pnpm format:check && pnpm lint && pnpm typecheck && pnpm test && pnpm build"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.66.1",
+    "@types/node": "24.19.5",
+    "oxlint": "1.99.0",
+    "prettier": "3.10.3",
+    "typescript": "6.0.3",
+    "vue-tsc": "3.4.4"
+  }
+}
