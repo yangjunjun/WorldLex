@@ -1,0 +1,8 @@
+pnpm-lock.yaml
+*.md
+.github/
+dist/
+playwright-report/
+test-results/
+drafts/
+**/dist/
